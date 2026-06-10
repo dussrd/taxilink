@@ -1,0 +1,184 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Editar Liquidacion</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Empresa * </label>
+
+          <p-select
+            formControlName="companyId"
+            [options]="companyOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar empresa"
+            class="w-full"
+            [class.ng-invalid]="form.get('companyId')?.invalid && form.get('companyId')?.touched"
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('companyId')">
+            {{ getFieldError('companyId') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Fecha de liquidacion </label>
+
+          <input
+            pInputText
+            type="date"
+            formControlName="settlementDate"
+            class="w-full"
+            placeholder=""
+            [class.ng-invalid]="
+              form.get('settlementDate')?.invalid && form.get('settlementDate')?.touched
+            "
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('settlementDate')">
+            {{ getFieldError('settlementDate') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Responsable </label>
+
+          <input
+            pInputText
+            type="text"
+            formControlName="responsibleName"
+            class="w-full"
+            placeholder="Nombre del responsable"
+            [class.ng-invalid]="
+              form.get('responsibleName')?.invalid && form.get('responsibleName')?.touched
+            "
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('responsibleName')">
+            {{ getFieldError('responsibleName') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Subtotal </label>
+
+          <input
+            pInputText
+            type="number"
+            formControlName="subtotal"
+            class="w-full"
+            placeholder="0"
+            [class.ng-invalid]="form.get('subtotal')?.invalid && form.get('subtotal')?.touched"
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('subtotal')">
+            {{ getFieldError('subtotal') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Impuesto </label>
+
+          <input
+            pInputText
+            type="number"
+            formControlName="tax"
+            class="w-full"
+            placeholder="0"
+            [class.ng-invalid]="form.get('tax')?.invalid && form.get('tax')?.touched"
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('tax')">
+            {{ getFieldError('tax') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Total </label>
+
+          <input
+            pInputText
+            type="number"
+            formControlName="total"
+            class="w-full"
+            placeholder="0"
+            [class.ng-invalid]="form.get('total')?.invalid && form.get('total')?.touched"
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('total')">
+            {{ getFieldError('total') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Estado de liquidacion * </label>
+
+          <p-select
+            formControlName="settlementStatus"
+            [options]="settlementStatusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar estado de liquidacion"
+            class="w-full"
+            [class.ng-invalid]="
+              form.get('settlementStatus')?.invalid && form.get('settlementStatus')?.touched
+            "
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('settlementStatus')">
+            {{ getFieldError('settlementStatus') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Estado * </label>
+
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar estado"
+            class="w-full"
+            [class.ng-invalid]="form.get('status')?.invalid && form.get('status')?.touched"
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('status')">
+            {{ getFieldError('status') }}
+          </small>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Actualizar"
+            icon="pi pi-save"
+            [loading]="saving"
+            [disabled]="saving"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="saving"
+          ></button>
+        </div>
+      </div>
+    </form>
+
+    <div class="flex justify-center" *ngIf="loading">
+      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    </div>
+  </div>
+</div>
+
+<p-toast></p-toast>

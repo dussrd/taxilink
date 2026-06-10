@@ -1,0 +1,101 @@
+<div class="card p-8">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Gestion de Viajes</h2>
+
+    <button
+      pButton
+      type="button"
+      class="p-button p-component bg-blue-500 hover:bg-blue-600 text-white"
+      icon="pi pi-plus"
+      label="Nuevo Viaje"
+      [routerLink]="['/trips/new']"
+    ></button>
+  </div>
+
+  <p-table
+    [value]="trips"
+    [loading]="loading"
+    stripedRows
+    [tableStyle]="{ 'min-width': '100rem' }"
+    [paginator]="true"
+    [rows]="10"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+  >
+    <ng-template #header>
+      <tr>
+        <th class="text-left">ID</th>
+        <th class="text-left">Cliente</th>
+        <th class="text-left">Conductor</th>
+        <th class="text-left">Vehiculo</th>
+        <th class="text-left">Tarifa</th>
+        <th class="text-left">Solicitud</th>
+        <th class="text-left">Origen</th>
+        <th class="text-left">Destino</th>
+        <th class="text-left">Total</th>
+        <th class="text-left">Viaje</th>
+        <th class="text-left">Estado</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-trip>
+      <tr>
+        <td>{{ trip.id }}</td>
+        <td>{{ trip.clientId }}</td>
+        <td>{{ trip.driverId }}</td>
+        <td>{{ trip.vehicleId }}</td>
+        <td>{{ trip.fareId }}</td>
+        <td>{{ trip.requestedAt }}</td>
+        <td>{{ trip.originAddress || 'Sin origen' }}</td>
+        <td>{{ trip.destinationAddress || 'Sin destino' }}</td>
+        <td>{{ trip.total ?? 0 }}</td>
+        <td>
+          <span [class]="getTripStatusClass(trip.tripStatus)">
+            {{ getTripStatusLabel(trip.tripStatus) }}
+          </span>
+        </td>
+        <td>
+          <span
+            class="px-2 py-1 rounded text-xs font-semibold"
+            [class]="
+              trip.status === 'ACTIVE' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+            "
+          >
+            {{ trip.status === 'ACTIVE' ? 'Activo' : 'Inactivo' }}
+          </span>
+        </td>
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+            <button
+              pButton
+              type="button"
+              icon="pi pi-pencil"
+              class="p-button-rounded p-button-text p-button-warning"
+              [routerLink]="['/trips/edit', trip.id]"
+              pTooltip="Editar"
+            ></button>
+
+            <button
+              pButton
+              type="button"
+              icon="pi pi-trash"
+              class="p-button-rounded p-button-text p-button-danger"
+              (click)="deleteViaje(trip)"
+              pTooltip="Eliminar"
+            ></button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="12" class="text-center py-4">No hay viajes registrados.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

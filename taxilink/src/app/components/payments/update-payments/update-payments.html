@@ -1,0 +1,168 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Editar Pago</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Viaje * </label>
+
+          <p-select
+            formControlName="tripId"
+            [options]="tripOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar viaje"
+            class="w-full"
+            [class.ng-invalid]="form.get('tripId')?.invalid && form.get('tripId')?.touched"
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('tripId')">
+            {{ getFieldError('tripId') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Metodo de pago * </label>
+
+          <p-select
+            formControlName="paymentMethod"
+            [options]="paymentMethodOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar metodo"
+            class="w-full"
+            [class.ng-invalid]="
+              form.get('paymentMethod')?.invalid && form.get('paymentMethod')?.touched
+            "
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('paymentMethod')">
+            {{ getFieldError('paymentMethod') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Valor * </label>
+
+          <input
+            pInputText
+            type="number"
+            formControlName="amount"
+            class="w-full"
+            placeholder="0"
+            [class.ng-invalid]="form.get('amount')?.invalid && form.get('amount')?.touched"
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('amount')">
+            {{ getFieldError('amount') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Fecha de pago </label>
+
+          <input
+            pInputText
+            type="date"
+            formControlName="paymentDate"
+            class="w-full"
+            placeholder=""
+            [class.ng-invalid]="
+              form.get('paymentDate')?.invalid && form.get('paymentDate')?.touched
+            "
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('paymentDate')">
+            {{ getFieldError('paymentDate') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Referencia </label>
+
+          <input
+            pInputText
+            type="text"
+            formControlName="reference"
+            class="w-full"
+            placeholder="Referencia de pago"
+            [class.ng-invalid]="form.get('reference')?.invalid && form.get('reference')?.touched"
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('reference')">
+            {{ getFieldError('reference') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Estado del pago * </label>
+
+          <p-select
+            formControlName="paymentStatus"
+            [options]="paymentStatusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar estado del pago"
+            class="w-full"
+            [class.ng-invalid]="
+              form.get('paymentStatus')?.invalid && form.get('paymentStatus')?.touched
+            "
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('paymentStatus')">
+            {{ getFieldError('paymentStatus') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Estado * </label>
+
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar estado"
+            class="w-full"
+            [class.ng-invalid]="form.get('status')?.invalid && form.get('status')?.touched"
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('status')">
+            {{ getFieldError('status') }}
+          </small>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Actualizar"
+            icon="pi pi-save"
+            [loading]="saving"
+            [disabled]="saving"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="saving"
+          ></button>
+        </div>
+      </div>
+    </form>
+
+    <div class="flex justify-center" *ngIf="loading">
+      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    </div>
+  </div>
+</div>
+
+<p-toast></p-toast>

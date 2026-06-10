@@ -1,0 +1,123 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Crear Nuevo Calificacion</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Viaje * </label>
+
+          <p-select
+            formControlName="tripId"
+            [options]="tripOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar viaje"
+            class="w-full"
+            [class.ng-invalid]="form.get('tripId')?.invalid && form.get('tripId')?.touched"
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('tripId')">
+            {{ getFieldError('tripId') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Puntaje * </label>
+
+          <input
+            pInputText
+            type="number"
+            formControlName="score"
+            class="w-full"
+            placeholder="1 a 5"
+            [class.ng-invalid]="form.get('score')?.invalid && form.get('score')?.touched"
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('score')">
+            {{ getFieldError('score') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Comentario </label>
+
+          <textarea
+            formControlName="comment"
+            class="w-full border border-gray-300 rounded p-2"
+            rows="3"
+            placeholder="Comentario"
+            [class.ng-invalid]="form.get('comment')?.invalid && form.get('comment')?.touched"
+          ></textarea>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('comment')">
+            {{ getFieldError('comment') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Responsable </label>
+
+          <input
+            pInputText
+            type="text"
+            formControlName="responsibleName"
+            class="w-full"
+            placeholder="Nombre del responsable"
+            [class.ng-invalid]="
+              form.get('responsibleName')?.invalid && form.get('responsibleName')?.touched
+            "
+          />
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('responsibleName')">
+            {{ getFieldError('responsibleName') }}
+          </small>
+        </div>
+
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700"> Estado * </label>
+
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Seleccionar estado"
+            class="w-full"
+            [class.ng-invalid]="form.get('status')?.invalid && form.get('status')?.touched"
+          ></p-select>
+
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('status')">
+            {{ getFieldError('status') }}
+          </small>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Guardar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>
